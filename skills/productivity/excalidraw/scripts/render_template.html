@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Excalidraw renderer</title>
+</head>
+<body>
+  <script>
+    // Version URLs and diagram data arrive as arguments from render_excalidraw.py.
+    window.renderDiagram = async ({ moduleUrl, assetUrl, diagram, scale, padding }) => {
+      // Must be set before the import so that fonts load from the pinned package.
+      window.EXCALIDRAW_ASSET_PATH = assetUrl;
+      const { exportToCanvas, restoreElements } = await import(moduleUrl);
+
+      const exportOptions = {
+        files: diagram.files || {},
+        appState: { ...diagram.appState, exportBackground: true, exportWithDarkMode: false },
+        exportPadding: padding,
+        getDimensions: (width, height) => ({
+          width: width * scale,
+          height: height * scale,
+          scale,
+        }),
+      };
+      // restoreElements wraps and measures shape labels but does not place them.
+      const placeLabels = (elements) => {
+        const byId = new Map(elements.map((element) => [element.id, element]));
+        const align = (mode, start, room, size) => {
+          if (mode === "left" || mode === "top") return start + 5;
+          if (mode === "right" || mode === "bottom") return start + room - size - 5;
+          return start + (room - size) / 2;
+        };
+        return elements.map((element) => {
+          const box = byId.get(element.containerId);
+          if (!box || !["rectangle", "ellipse", "diamond"].includes(box.type)) return element;
+          return {
+            ...element,
+            x: align(element.textAlign, box.x, box.width, element.width),
+            y: align(element.verticalAlign, box.y, box.height, element.height),
+          };
+        });
+      };
+      const restore = () => placeLabels(restoreElements(diagram.elements, null, {
+        refreshDimensions: true,
+        repairBindings: true,
+      })).filter((element) => !element.isDeleted);
+
+      // A first export loads the fonts; text is then measured again with them.
+      await exportToCanvas({ ...exportOptions, elements: restore() });
+      await document.fonts.ready;
+      const canvas = await exportToCanvas({ ...exportOptions, elements: restore() });
+      return canvas.toDataURL("image/png");
+    };
+  </script>
+</body>
+</html>
