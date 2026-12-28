@@ -91,6 +91,7 @@ Off the main flow entirely.
 - **`/wait-what`** is the corrective for a message that didn't land. Use it mid-conversation, inside any other skill, and the agent re-pitches what it just said with the context you were missing, in plain English, using the `GLOSSARY.md` vocabulary. It works after the fact; `/grill-with-docs` is the upfront cure, because a shared language agreed early is what stops the jargon arriving at all.
 - **`/teach`**: learn a concept over multiple sessions, using the current directory as a stateful workspace.
 - **Excalidraw**: create visual learning material for flows, structures, and comparisons. `/teach` reaches for it when a diagram teaches more clearly than prose.
+- **`/documentation-writer`**: create or update general software documentation using the reader's goal to choose its shape. Specs, ADRs, research notes, PR bodies, and agent-facing docs stay with their specialist skills.
 - **`/writing-for-agents`** is the reference for writing documents agents consume: skills, AGENTS.md, pointed-at docs.
 
 ## Precondition

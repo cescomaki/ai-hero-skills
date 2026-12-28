@@ -10,6 +10,8 @@ If the user passes a ticket reference, fetch it (and its spec, if any) from the 
 
 Before you change behaviour, call the Skill tool with "tdd".
 
+If the ticket includes general software documentation, such as a README, API reference, tutorial, or runbook, call the Skill tool with "documentation-writer" before drafting. Follow the ticket's approved audience, goal, and structure. Specs, ADRs, research notes, PR bodies, and agent-facing docs stay with their specialist skills.
+
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
 Once done, commit your work to the current branch.
