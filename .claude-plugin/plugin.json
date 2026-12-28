@@ -33,6 +33,7 @@
     "./skills/engineering/implement-spec",
     "./skills/engineering/prototype",
     "./skills/engineering/research",
+    "./skills/engineering/documentation-writer",
     "./skills/engineering/domain-modeling",
     "./skills/engineering/codebase-design",
     "./skills/engineering/code-review",
@@ -43,6 +44,7 @@
     "./skills/productivity/grilling",
     "./skills/productivity/handoff",
     "./skills/productivity/teach",
+    "./skills/productivity/excalidraw",
     "./skills/productivity/to-questionnaire",
     "./skills/productivity/wait-what",
     "./skills/productivity/writing-for-agents"

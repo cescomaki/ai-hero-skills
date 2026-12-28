@@ -64,6 +64,13 @@ Each lesson should contain a reminder to ask followup questions to the agent. Th
 
 Lessons are built from reusable **components**, stored in `./assets/`: stylesheets, quiz widgets, simulators, diagram helpers, and anything else a second lesson could reuse.
 
+Use the `excalidraw` skill for diagrams that teach structure, flow, state, or comparison. Save its source and PNG in `./diagrams/`, and link the PNG from the lesson:
+
+- source: `./diagrams/<name>.excalidraw`
+- image: `./diagrams/<name>.png`
+
+Add a diagram only when it gives a concrete teaching win. Do not replace all prose with diagrams.
+
 Reuse is the default, not the exception. Before authoring a lesson, read `./assets/` and build from the components already there. When a lesson needs something new and reusable, write it as a component in `./assets/` and link to it; never inline code a future lesson would duplicate.
 
 A shared stylesheet is the first component every workspace earns: every lesson links it, so the lessons look like one consistent course rather than a pile of one-offs. As the workspace grows, so should the component library.
